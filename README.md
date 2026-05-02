@@ -1,0 +1,162 @@
+# Awesome Application Security Resources [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+
+[![License: CC0-1.0](https://img.shields.io/badge/License-CC0--1.0-lightgrey.svg)](./LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+
+> A curated list of **practical** application security resources — the books, tools, talks, courses, and references I actually return to when shipping secure SaaS. Maintained as my reference library; if you're learning AppSec, this is where I'd start.
+
+If a resource doesn't earn its spot, it gets cut. New entries land here only after I've used or evaluated them.
+
+---
+
+## Contents
+
+- [Foundations](#foundations)
+- [OWASP](#owasp)
+- [Threat Modeling](#threat-modeling)
+- [Secure Coding](#secure-coding)
+- [Cloud Security](#cloud-security)
+- [Identity & Access](#identity--access)
+- [Cryptography](#cryptography)
+- [Tooling — SAST / DAST / SCA](#tooling--sast--dast--sca)
+- [Tooling — Pentesting](#tooling--pentesting)
+- [Compliance & GRC](#compliance--grc)
+- [Incident Response & Forensics](#incident-response--forensics)
+- [Talks & Conferences](#talks--conferences)
+- [Newsletters & Blogs](#newsletters--blogs)
+- [CTFs & Practice Labs](#ctfs--practice-labs)
+- [Books](#books)
+
+---
+
+## Foundations
+
+- **[OWASP Application Security Verification Standard (ASVS)](https://owasp.org/www-project-application-security-verification-standard/)** — The gold-standard checklist for what "secure web application" actually means.
+- **[NIST Cybersecurity Framework](https://www.nist.gov/cyberframework)** — Identify · Protect · Detect · Respond · Recover. The model that compliance and engineering both speak.
+- **[NIST SP 800-53](https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final)** — Detailed control catalog. Read selectively; don't read it linearly.
+- **[NIST SP 800-63B Digital Identity Guidelines](https://pages.nist.gov/800-63-3/sp800-63b.html)** — The authoritative source for password and authentication recommendations. Quotes liberally for "we don't do quarterly password rotation."
+
+## OWASP
+
+- **[OWASP Top 10 (2021)](https://owasp.org/Top10/)** — Annual must-read. Every entry is a category of bugs that ships every week.
+- **[OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)** — Bookmark this. The shortest path from "I have a problem" to "here's the answer."
+- **[OWASP API Security Top 10](https://owasp.org/API-Security/editions/2023/en/0x00-introduction/)** — REST-specific spin on the Top 10. Different bug shapes than browser-facing apps.
+- **[OWASP SAMM](https://owasp.org/www-project-samm/)** — Software Assurance Maturity Model. Useful for "where do we go from here" conversations with leadership.
+
+## Threat Modeling
+
+- **[Threat Modeling: Designing for Security](https://shostack.org/books/threat-modeling-book)** — Adam Shostack's book. Definitive.
+- **[Microsoft Threat Modeling](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats)** — STRIDE definitions and worked examples.
+- **[Trail of Bits' Threat Model Examples](https://github.com/trailofbits/publications)** — How professionals write them up.
+- **[my STRIDE templates →](https://github.com/batuhan-satilmis/threat-modeling-framework)** — Practical templates for common SaaS patterns.
+
+## Secure Coding
+
+- **[my OWASP SaaS Hardening Guide →](https://github.com/batuhan-satilmis/owasp-saas-hardening-guide)** — Code-first walkthroughs of OWASP Top 10 in Node.js + React.
+- **[Snyk Learn](https://learn.snyk.io/)** — Free interactive lessons; every lesson has a working vulnerable code sample.
+- **[Secure Coding Practices Quick Reference Guide (OWASP)](https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/)**
+- **[Mozilla Web Security Guidelines](https://infosec.mozilla.org/guidelines/web_security)** — HTTP-header-level security in concrete terms.
+
+## Cloud Security
+
+- **[CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks)** — Hardening baselines for AWS, Azure, GCP, Kubernetes, and major OSes.
+- **[AWS Well-Architected — Security Pillar](https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html)**
+- **[Cloud Security Alliance — Cloud Controls Matrix](https://cloudsecurityalliance.org/research/cloud-controls-matrix/)**
+- **[Prowler](https://github.com/prowler-cloud/prowler)** — Cloud config auditing across AWS / Azure / GCP / M365.
+- **[ScoutSuite](https://github.com/nccgroup/ScoutSuite)** — Multi-cloud config scanner.
+
+## Identity & Access
+
+- **[OAuth 2.0 Security Best Current Practice (RFC)](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-security-topics)** — What "OAuth done right" looks like in 2024+.
+- **[Auth0 Identity 101 series](https://auth0.com/learn)** — Vendor-y but the explanations are good.
+- **[Microsoft — Zero Trust deployment guide](https://learn.microsoft.com/en-us/security/zero-trust/deploy/overview)**
+
+## Cryptography
+
+- **[Cryptography Engineering (book)](https://www.schneier.com/books/cryptography-engineering/)** — Schneier, Ferguson, Kohno. Deep but readable.
+- **[Cryptopals Crypto Challenges](https://cryptopals.com/)** — Hands-on. Will teach you why "rolling your own crypto" is a bad idea.
+- **[Latacora — Cryptographic Right Answers](https://www.latacora.com/blog/2018/04/03/cryptographic-right-answers/)** — Short, opinionated, save-yourself-the-mistakes guide.
+
+## Tooling — SAST / DAST / SCA
+
+- **[Semgrep](https://semgrep.dev/)** — SAST that's actually pleasant. Custom rules in YAML.
+- **[CodeQL](https://codeql.github.com/)** — GitHub's SAST. Powerful but steep ramp.
+- **[Snyk](https://snyk.io/)** — SCA + SAST. Free for individuals.
+- **[OSV-Scanner](https://github.com/google/osv-scanner)** — Open-source vulnerability scanner across many ecosystems.
+- **[Socket](https://socket.dev/)** — Supply-chain security for JS/Python/Go. Catches malicious packages, not just CVEs.
+
+## Tooling — Pentesting
+
+- **[Burp Suite](https://portswigger.net/burp)** — The web pentest workhorse. Community Edition is free.
+- **[OWASP ZAP](https://www.zaproxy.org/)** — Open-source DAST. Scriptable.
+- **[Nmap](https://nmap.org/)** — Network mapper. Old, ubiquitous, irreplaceable.
+- **[Nuclei](https://github.com/projectdiscovery/nuclei)** — Template-based vulnerability scanner.
+- **[PortSwigger Web Security Academy](https://portswigger.net/web-security)** — Free hands-on labs from Burp's makers.
+
+## Compliance & GRC
+
+- **[SOC 2 Trust Services Criteria](https://www.aicpa-cima.com/resources/article/soc-2-trust-services-criteria)** — The criteria themselves.
+- **[NIST CSF Implementation Examples](https://www.nist.gov/cyberframework/examples)**
+- **[CIS Critical Security Controls](https://www.cisecurity.org/controls)** — Prioritized list of foundational controls.
+- **[HIPAA Security Rule (HHS)](https://www.hhs.gov/hipaa/for-professionals/security/laws-regulations/index.html)** — The actual rule, not a vendor's interpretation.
+- **[Vanta](https://www.vanta.com/), [Drata](https://drata.com/), [Secureframe](https://secureframe.com/)** — SOC 2 / ISO 27001 automation platforms (commercial). Useful to know the category exists.
+
+## Incident Response & Forensics
+
+- **[NIST SP 800-61 — Computer Security Incident Handling Guide](https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final)** — The framework everyone references.
+- **[my Incident Response Playbook →](https://github.com/batuhan-satilmis/incident-response-playbook)** — NIST 800-61–aligned runbooks for cloud creds, BEC, ransomware, exfil.
+- **[CISA #StopRansomware](https://www.cisa.gov/stopransomware)**
+- **[Mandiant blog](https://cloud.google.com/blog/topics/threat-intelligence)** — High-quality IR write-ups.
+- **[The DFIR Report](https://thedfirreport.com/)** — Detailed real-world incident analyses.
+
+## Talks & Conferences
+
+- **[DEF CON Media](https://media.defcon.org/)** — Decades of talks, free.
+- **[Black Hat Briefings (recordings)](https://www.youtube.com/@BlackHatOfficialYT)**
+- **[BSides](http://www.securitybsides.com/)** — Local cons, often the best signal-to-noise.
+- **[RSA Conference video archive](https://www.rsaconference.com/library)**
+- **[OWASP AppSec conferences](https://owasp.org/events/)**
+
+## Newsletters & Blogs
+
+- **[Krebs on Security](https://krebsonsecurity.com/)** — Investigative.
+- **[Schneier on Security](https://www.schneier.com/)** — Wide-angle.
+- **[tl;dr sec](https://tldrsec.com/)** — Weekly AppSec roundup; high signal.
+- **[Risky Business](https://risky.biz/)** — Podcast.
+- **[Daniel Miessler — Unsupervised Learning](https://danielmiessler.com/subscribe/)** — Newsletter + podcast.
+
+## CTFs & Practice Labs
+
+- **[PortSwigger Web Security Academy](https://portswigger.net/web-security)** — Best practical web-security training, free.
+- **[HackTheBox](https://www.hackthebox.com/)** — Pentest practice labs.
+- **[TryHackMe](https://tryhackme.com/)** — Beginner-friendlier.
+- **[picoCTF](https://picoctf.org/)** — Year-round CTF for beginners.
+- **[Damn Vulnerable Web Application (DVWA)](https://github.com/digininja/DVWA)** — Self-host, intentionally broken.
+
+## Books
+
+- **The Web Application Hacker's Handbook** — Stuttard & Pinto. The deepest book on web pentesting; older but still relevant.
+- **Real-World Bug Hunting** — Peter Yaworski. Real bug-bounty stories with technical detail.
+- **Threat Modeling: Designing for Security** — Adam Shostack.
+- **The Tangled Web** — Michal Zalewski. How browsers actually work.
+- **Cryptography Engineering** — Ferguson, Schneier, Kohno.
+- **The Pragmatic Programmer** — not security, but a mindset book that shapes how you ship secure software.
+
+---
+
+## Companion repos by the same author
+
+- 🛡️ [forsman-crm-showcase](https://github.com/batuhan-satilmis/forsman-crm-showcase) — Architecture & security showcase of a production multi-tenant SaaS.
+- 📚 [owasp-saas-hardening-guide](https://github.com/batuhan-satilmis/owasp-saas-hardening-guide) — OWASP Top 10 walkthroughs in Node.js + React.
+- 🎯 [threat-modeling-framework](https://github.com/batuhan-satilmis/threat-modeling-framework) — STRIDE worksheets + working Python tool.
+- 🔍 [security-audit-toolkit](https://github.com/batuhan-satilmis/security-audit-toolkit) — NIST CSF / CIS configuration auditor.
+- 🚨 [incident-response-playbook](https://github.com/batuhan-satilmis/incident-response-playbook) — NIST 800-61 runbooks.
+- ✅ [api-security-checklist](https://github.com/batuhan-satilmis/api-security-checklist) — REST API security checklist with code.
+
+## Contributing
+
+PRs welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md). The bar: I have to either use it or have a reasonable expectation a working AppSec practitioner would.
+
+## License
+
+[CC0 1.0 Universal](./LICENSE) — public domain dedication. Take what's useful.
