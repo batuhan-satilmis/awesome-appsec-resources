@@ -40,7 +40,7 @@ If a resource doesn't earn its spot, it gets cut. New entries land here only aft
 
 - **[OWASP Top 10 (2021)](https://owasp.org/Top10/)** — Annual must-read. Every entry is a category of bugs that ships every week.
 - **[OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)** — Bookmark this. The shortest path from "I have a problem" to "here's the answer."
-- **[OWASP API Security Top 10](https://owasp.org/API-Security/editions/2023/en/0x00-introduction/)** — REST-specific spin on the Top 10. Different bug shapes than browser-facing apps.
+- **[OWASP API Security Top 10](https://owasp.org/API-Security/editions/2023/en/0x00-header/)** — REST-specific spin on the Top 10. Different bug shapes than browser-facing apps.
 - **[OWASP SAMM](https://owasp.org/www-project-samm/)** — Software Assurance Maturity Model. Useful for "where do we go from here" conversations with leadership.
 
 ## Threat Modeling
@@ -95,8 +95,8 @@ If a resource doesn't earn its spot, it gets cut. New entries land here only aft
 
 ## Compliance & GRC
 
-- **[SOC 2 Trust Services Criteria](https://www.aicpa-cima.com/resources/article/soc-2-trust-services-criteria)** — The criteria themselves.
-- **[NIST CSF Implementation Examples](https://www.nist.gov/cyberframework/examples)**
+- **[SOC 2 Trust Services Criteria](https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2)** — The criteria themselves.
+- **[NIST CSF Quick Start Guides](https://www.nist.gov/cyberframework/quick-start-guides)**
 - **[CIS Critical Security Controls](https://www.cisecurity.org/controls)** — Prioritized list of foundational controls.
 - **[HIPAA Security Rule (HHS)](https://www.hhs.gov/hipaa/for-professionals/security/laws-regulations/index.html)** — The actual rule, not a vendor's interpretation.
 - **[Vanta](https://www.vanta.com/), [Drata](https://drata.com/), [Secureframe](https://secureframe.com/)** — SOC 2 / ISO 27001 automation platforms (commercial). Useful to know the category exists.
