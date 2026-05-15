@@ -64,6 +64,8 @@ If a resource doesn't earn its spot, it gets cut. New entries land here only aft
 - **[Cloud Security Alliance — Cloud Controls Matrix](https://cloudsecurityalliance.org/research/cloud-controls-matrix/)**
 - **[Prowler](https://github.com/prowler-cloud/prowler)** — Cloud config auditing across AWS / Azure / GCP / M365.
 - **[ScoutSuite](https://github.com/nccgroup/ScoutSuite)** — Multi-cloud config scanner.
+- **[kube-bench](https://github.com/aquasecurity/kube-bench)** — Aqua's CIS Kubernetes Benchmark checker. Runs as a pod and audits master + worker config, returning per-control pass/fail. The first thing I reach for when handed an unfamiliar cluster.
+- **[Cartography](https://github.com/cartography-cncf/cartography)** — Neo4j-backed asset graph across AWS, GCP, Azure, GitHub, Okta and more. Lets you query relationships ("which IAM users can reach which S3 buckets") instead of pivoting through console tabs.
 
 ## Identity & Access
 
@@ -84,6 +86,8 @@ If a resource doesn't earn its spot, it gets cut. New entries land here only aft
 - **[Snyk](https://snyk.io/)** — SCA + SAST. Free for individuals.
 - **[OSV-Scanner](https://github.com/google/osv-scanner)** — Open-source vulnerability scanner across many ecosystems.
 - **[Socket](https://socket.dev/)** — Supply-chain security for JS/Python/Go. Catches malicious packages, not just CVEs.
+- **[Gitleaks](https://github.com/gitleaks/gitleaks)** — Secret scanner for git repos and history. The pre-commit hook + CI job that catches the leaked AWS key, Stripe secret, or database password before it ships to prod. Custom rules in TOML.
+- **[Trivy](https://github.com/aquasecurity/trivy)** — All-in-one scanner for container images, filesystems, IaC (Terraform, CloudFormation, Kubernetes manifests), and SBOMs. Single binary; sensible defaults; the easiest "drop it into CI today" option.
 
 ## Tooling — Pentesting
 
@@ -108,6 +112,7 @@ If a resource doesn't earn its spot, it gets cut. New entries land here only aft
 - **[CISA #StopRansomware](https://www.cisa.gov/stopransomware)**
 - **[Mandiant blog](https://cloud.google.com/blog/topics/threat-intelligence)** — High-quality IR write-ups.
 - **[The DFIR Report](https://thedfirreport.com/)** — Detailed real-world incident analyses.
+- **[Velociraptor](https://docs.velociraptor.app/)** — Open-source endpoint DFIR platform from Rapid7 (originally Mike Cohen's project after GRR). One server fans out hunts and continuous collection across thousands of hosts using VQL — the realistic, no-license-fee option when you need endpoint visibility for an incident.
 
 ## Talks & Conferences
 
