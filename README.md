@@ -72,6 +72,8 @@ If a resource doesn't earn its spot, it gets cut. New entries land here only aft
 - **[OAuth 2.0 Security Best Current Practice (RFC)](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-security-topics)** — What "OAuth done right" looks like in 2024+.
 - **[Auth0 Identity 101 series](https://auth0.com/learn)** — Vendor-y but the explanations are good.
 - **[Microsoft — Zero Trust deployment guide](https://learn.microsoft.com/en-us/security/zero-trust/deploy/overview)**
+- **[HashiCorp Vault](https://developer.hashicorp.com/vault/docs)** — Identity-based secrets and encryption. Dynamic database credentials, transit encryption-as-a-service, PKI as an API, leased secrets with automatic revocation. The reason "we don't keep prod DB credentials in env files" stops being aspirational and becomes operational.
+- **[SPIFFE / SPIRE](https://spiffe.io/docs/latest/spiffe-about/overview/)** — Workload identity for service-to-service auth. Issues short-lived SVIDs (X.509 or JWT) attested from kernel-level workload properties — no more long-lived API keys passed between microservices. The mTLS substrate under Istio, Consul Connect, and Kuma.
 
 ## Cryptography
 
@@ -88,6 +90,7 @@ If a resource doesn't earn its spot, it gets cut. New entries land here only aft
 - **[Socket](https://socket.dev/)** — Supply-chain security for JS/Python/Go. Catches malicious packages, not just CVEs.
 - **[Gitleaks](https://github.com/gitleaks/gitleaks)** — Secret scanner for git repos and history. The pre-commit hook + CI job that catches the leaked AWS key, Stripe secret, or database password before it ships to prod. Custom rules in TOML.
 - **[Trivy](https://github.com/aquasecurity/trivy)** — All-in-one scanner for container images, filesystems, IaC (Terraform, CloudFormation, Kubernetes manifests), and SBOMs. Single binary; sensible defaults; the easiest "drop it into CI today" option.
+- **[Checkov](https://www.checkov.io/)** — Policy-as-code static analysis for Terraform, CloudFormation, Kubernetes manifests, Helm charts, Dockerfiles, and ARM templates. ~1000+ built-in checks (CIS, NIST, PCI mappings) plus custom policies in Python or YAML. Pairs well with Trivy: Trivy catches the known-vulnerable image; Checkov catches the IaC that ships it without resource limits or read-only root.
 
 ## Tooling — Pentesting
 
@@ -127,6 +130,7 @@ If a resource doesn't earn its spot, it gets cut. New entries land here only aft
 - **[Krebs on Security](https://krebsonsecurity.com/)** — Investigative.
 - **[Schneier on Security](https://www.schneier.com/)** — Wide-angle.
 - **[tl;dr sec](https://tldrsec.com/)** — Weekly AppSec roundup; high signal.
+- **[Google Project Zero](https://googleprojectzero.blogspot.com/)** — Long-form vulnerability research write-ups; the gold standard for what serious bug analysis looks like end-to-end. Read for the methodology even when the targets (browsers, kernels, basebands) are nowhere near your stack.
 - **[Risky Business](https://risky.biz/)** — Podcast.
 - **[Daniel Miessler — Unsupervised Learning](https://danielmiessler.com/subscribe/)** — Newsletter + podcast.
 
@@ -144,6 +148,7 @@ If a resource doesn't earn its spot, it gets cut. New entries land here only aft
 - **Real-World Bug Hunting** — Peter Yaworski. Real bug-bounty stories with technical detail.
 - **Threat Modeling: Designing for Security** — Adam Shostack.
 - **The Tangled Web** — Michal Zalewski. How browsers actually work.
+- **[Building Secure and Reliable Systems](https://sre.google/books/building-secure-reliable-systems/)** — Adkins, Beyer, Blankinship, Lewandowski, Oprea, Stubblefield (Google SRE). Free online. The closest thing to a textbook on how security and reliability engineering reinforce each other in practice; the chapters on design tradeoffs, recovery, and supply-chain integrity are particularly worth the time.
 - **Cryptography Engineering** — Ferguson, Schneier, Kohno.
 - **The Pragmatic Programmer** — not security, but a mindset book that shapes how you ship secure software.
 
