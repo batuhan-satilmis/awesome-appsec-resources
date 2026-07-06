@@ -35,6 +35,7 @@ If a resource doesn't earn its spot, it gets cut. New entries land here only aft
 - **[NIST Cybersecurity Framework](https://www.nist.gov/cyberframework)** — Identify · Protect · Detect · Respond · Recover. The model that compliance and engineering both speak.
 - **[NIST SP 800-53](https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final)** — Detailed control catalog. Read selectively; don't read it linearly.
 - **[NIST SP 800-63B Digital Identity Guidelines](https://pages.nist.gov/800-63-3/sp800-63b.html)** — The authoritative source for password and authentication recommendations. Quotes liberally for "we don't do quarterly password rotation."
+- **[CISA Known Exploited Vulnerabilities (KEV) Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)** — Regularly updated list of CVEs observed being exploited in the wild, with federal-agency remediation deadlines attached. The right prioritization signal when your dependency scanner returns 500 CVEs and "critical" has stopped meaning anything — if it's on KEV, someone somewhere is actively using it against real production systems.
 
 ## OWASP
 
@@ -66,6 +67,8 @@ If a resource doesn't earn its spot, it gets cut. New entries land here only aft
 - **[ScoutSuite](https://github.com/nccgroup/ScoutSuite)** — Multi-cloud config scanner.
 - **[kube-bench](https://github.com/aquasecurity/kube-bench)** — Aqua's CIS Kubernetes Benchmark checker. Runs as a pod and audits master + worker config, returning per-control pass/fail. The first thing I reach for when handed an unfamiliar cluster.
 - **[Cartography](https://github.com/cartography-cncf/cartography)** — Neo4j-backed asset graph across AWS, GCP, Azure, GitHub, Okta and more. Lets you query relationships ("which IAM users can reach which S3 buckets") instead of pivoting through console tabs.
+- **[Falco](https://falco.org/)** — CNCF-graduated runtime security engine. Tails syscalls via eBPF (or the kernel module) and matches them against YAML rules describing attacker behavior: a shell in a container, an unexpected write to `/etc`, an outbound `curl` from a database pod. Where Trivy and Checkov catch bad configs before they ship, Falco catches the workload when someone actually attacks it in prod. Ships default rulesets for K8s, cloud audit logs, and container runtimes.
+- **[Kubescape](https://github.com/kubescape/kubescape)** — CNCF Kubernetes posture-management scanner covering the NSA-CISA hardening guidance, MITRE ATT&CK for containers, and CIS Benchmarks in one pass. Runs as CLI, in-cluster operator, or admission controller; also scans container images and IaC. Broader coverage than kube-bench (which is CIS-only), narrower than a full CNAPP — a useful middle rung when you want more than a single benchmark without paying for Wiz.
 
 ## Identity & Access
 
@@ -91,6 +94,8 @@ If a resource doesn't earn its spot, it gets cut. New entries land here only aft
 - **[Gitleaks](https://github.com/gitleaks/gitleaks)** — Secret scanner for git repos and history. The pre-commit hook + CI job that catches the leaked AWS key, Stripe secret, or database password before it ships to prod. Custom rules in TOML.
 - **[Trivy](https://github.com/aquasecurity/trivy)** — All-in-one scanner for container images, filesystems, IaC (Terraform, CloudFormation, Kubernetes manifests), and SBOMs. Single binary; sensible defaults; the easiest "drop it into CI today" option.
 - **[Checkov](https://www.checkov.io/)** — Policy-as-code static analysis for Terraform, CloudFormation, Kubernetes manifests, Helm charts, Dockerfiles, and ARM templates. ~1000+ built-in checks (CIS, NIST, PCI mappings) plus custom policies in Python or YAML. Pairs well with Trivy: Trivy catches the known-vulnerable image; Checkov catches the IaC that ships it without resource limits or read-only root.
+- **[OSSF Scorecard](https://github.com/ossf/scorecard)** — Open Source Security Foundation's automated audit of an open-source project's security posture. Runs ~18 checks (signed releases, branch protection, dependency-update tooling, SAST integration, pinned deps in CI workflows, fuzzing, code review coverage) and returns a 0–10 score with per-check rationale. Scorecard complements Socket the way NIST 800-53 complements a pentest: Socket catches actively malicious packages; Scorecard measures whether the upstream project follows minimum security hygiene at all.
+- **[Sigstore / cosign](https://www.sigstore.dev/)** — Keyless code signing for container images and release artifacts, backed by short-lived certs from Fulcio and a public transparency log at Rekor. The pragmatic answer to "prove this image came from our CI, not from a developer's laptop" — no long-lived signing keys to rotate, verifiable in policy engines like Kyverno or with `cosign verify` directly in a deploy step.
 
 ## Tooling — Pentesting
 
