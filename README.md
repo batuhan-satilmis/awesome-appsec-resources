@@ -102,6 +102,7 @@ If a resource doesn't earn its spot, it gets cut. New entries land here only aft
 - **[Burp Suite](https://portswigger.net/burp)** — The web pentest workhorse. Community Edition is free.
 - **[OWASP ZAP](https://www.zaproxy.org/)** — Open-source DAST. Scriptable.
 - **[Nmap](https://nmap.org/)** — Network mapper. Old, ubiquitous, irreplaceable.
+- **[Darkmoon](https://github.com/ASCIT31/Dark-Moon)** — Open source (GPL-3.0) autonomous AI penetration testing platform covering web, API, Active Directory and Kubernetes.
 - **[Nuclei](https://github.com/projectdiscovery/nuclei)** — Template-based vulnerability scanner.
 - **[PortSwigger Web Security Academy](https://portswigger.net/web-security)** — Free hands-on labs from Burp's makers.
 
