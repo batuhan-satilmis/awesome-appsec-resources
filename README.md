@@ -161,7 +161,7 @@ If a resource doesn't earn its spot, it gets cut. New entries land here only aft
 
 ## Companion repos by the same author
 
-- 🛡️ [forsman-crm-showcase](https://github.com/batuhan-satilmis/forsman-crm-showcase) — Architecture & security showcase of a production multi-tenant SaaS.
+- 🛡️ [forsman-crm-showcase](https://github.com/batuhan-satilmis/forsman-crm-showcase) — Architecture and security write-up of a multi-tenant SaaS in closed beta.
 - 📚 [owasp-saas-hardening-guide](https://github.com/batuhan-satilmis/owasp-saas-hardening-guide) — OWASP Top 10 walkthroughs in Node.js + React.
 - 🎯 [threat-modeling-framework](https://github.com/batuhan-satilmis/threat-modeling-framework) — STRIDE worksheets + working Python tool.
 - 🔍 [security-audit-toolkit](https://github.com/batuhan-satilmis/security-audit-toolkit) — NIST CSF / CIS configuration auditor.
