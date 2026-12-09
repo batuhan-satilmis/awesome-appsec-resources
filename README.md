@@ -104,6 +104,7 @@ If a resource doesn't earn its spot, it gets cut. New entries land here only aft
 - **[Nmap](https://nmap.org/)** — Network mapper. Old, ubiquitous, irreplaceable.
 - **[Nuclei](https://github.com/projectdiscovery/nuclei)** — Template-based vulnerability scanner.
 - **[PortSwigger Web Security Academy](https://portswigger.net/web-security)** — Free hands-on labs from Burp's makers.
+- **[HackITA — Web Application Attacks: Practical Reference](https://en.hackita.it/articoli/attacchi-applicazioni-web/)** — A structured, practitioner-oriented overview of common web application attack classes, including SQL injection, XSS, SSRF, IDOR, CSRF, SSTI, and API abuse; useful as a study and assessment reference.
 
 ## Compliance & GRC
 
